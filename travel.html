@@ -1,0 +1,869 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uttarakhand Cabs | Explore the Mountains</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue: #1769ff;
+  --dark-blue: #0b2d62;
+  --black: #10141b;
+  --white: #ffffff;
+  --light: #f4f7fc;
+  --gray: #697586;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--black);
+  background: var(--white);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button, input, select {
+  font-family: inherit;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* NAVBAR */
+
+header {
+  background: white;
+  padding: 20px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #eee;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--dark-blue);
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-links a:hover {
+  color: var(--blue);
+}
+
+.btn {
+  background: var(--blue);
+  color: white;
+  padding: 13px 22px;
+  border-radius: 7px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #084ed0;
+  transform: translateY(-2px);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 620px;
+  background:
+  linear-gradient(90deg, rgba(5,20,43,.92), rgba(5,20,43,.35)),
+  url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=85");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  color: white;
+}
+
+.hero-content {
+  max-width: 650px;
+  padding: 90px 0;
+}
+
+.tag {
+  display: inline-block;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.3);
+  padding: 10px 16px;
+  border-radius: 50px;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1.12;
+  font-weight: 800;
+  margin-bottom: 22px;
+}
+
+.hero h1 span {
+  color: #70a7ff;
+}
+
+.hero p {
+  color: #d9e2f0;
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 520px;
+  margin-bottom: 32px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn-white {
+  background: white;
+  color: var(--black);
+  padding: 14px 22px;
+  border-radius: 7px;
+  font-weight: 700;
+}
+
+/* BOOKING */
+
+.booking-section {
+  margin-top: -55px;
+  position: relative;
+  z-index: 5;
+}
+
+.booking-card {
+  background: white;
+  padding: 35px;
+  border-radius: 15px;
+  box-shadow: 0 15px 50px rgba(0,0,0,.12);
+}
+
+.booking-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  gap: 20px;
+}
+
+.booking-heading h2 {
+  font-size: 25px;
+}
+
+.booking-heading p {
+  color: var(--gray);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.booking-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 15px;
+  background: #f7f9fc;
+  border: 1px solid #e0e6ef;
+  border-radius: 7px;
+  outline: none;
+  color: #222;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--blue);
+}
+
+.booking-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 25px;
+  gap: 15px;
+}
+
+.booking-bottom p {
+  font-size: 12px;
+  color: var(--gray);
+}
+
+/* SECTIONS */
+
+section {
+  padding: 100px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-title small {
+  color: var(--blue);
+  font-weight: 800;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+.section-title h2 {
+  font-size: 38px;
+  margin: 15px 0;
+}
+
+.section-title p {
+  color: var(--gray);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* DESTINATIONS */
+
+.destinations {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.destination {
+  border-radius: 12px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 5px 25px rgba(0,0,0,.06);
+  transition: .3s;
+}
+
+.destination:hover {
+  transform: translateY(-6px);
+}
+
+.destination img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.destination-info {
+  padding: 22px;
+}
+
+.destination-info h3 {
+  margin-bottom: 10px;
+}
+
+.destination-info p {
+  color: var(--gray);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.destination-info a {
+  display: inline-block;
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 13px;
+  margin-top: 18px;
+}
+
+/* FLEET */
+
+.fleet-section {
+  background: var(--light);
+}
+
+.fleet {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.car {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  text-align: center;
+}
+
+.car img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+
+.car h3 {
+  margin-bottom: 10px;
+}
+
+.car p {
+  color: var(--gray);
+  font-size: 13px;
+}
+
+/* WHY US */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+}
+
+.feature {
+  padding: 25px;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
+}
+
+.feature-icon {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #e8f0ff;
+  color: var(--blue);
+  font-size: 23px;
+  margin-bottom: 20px;
+}
+
+.feature h3 {
+  margin-bottom: 12px;
+}
+
+.feature p {
+  font-size: 14px;
+  color: var(--gray);
+  line-height: 1.8;
+}
+
+/* CTA */
+
+.cta {
+  background: var(--dark-blue);
+  color: white;
+  text-align: center;
+  padding: 70px 20px;
+}
+
+.cta h2 {
+  font-size: 38px;
+  margin-bottom: 18px;
+}
+
+.cta p {
+  color: #d0dced;
+  margin-bottom: 28px;
+  line-height: 1.7;
+}
+
+/* FOOTER */
+
+footer {
+  background: #10141b;
+  color: white;
+  padding: 55px 0 25px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 50px;
+  margin-bottom: 40px;
+}
+
+footer h3 {
+  margin-bottom: 20px;
+}
+
+footer p, footer a {
+  font-size: 13px;
+  color: #aab3c2;
+  line-height: 2;
+}
+
+footer a {
+  display: block;
+}
+
+.copyright {
+  border-top: 1px solid #303744;
+  padding-top: 20px;
+  font-size: 12px;
+  color: #aab3c2;
+  text-align: center;
+}
+
+/* MOBILE */
+
+@media(max-width: 900px) {
+  .booking-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .destinations, .fleet, .features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+}
+
+@media(max-width: 600px) {
+  .nav-links a:not(.btn) {
+    display: none;
+  }
+
+  .hero {
+    min-height: 530px;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  section {
+    padding: 65px 0;
+  }
+
+  .booking-card {
+    padding: 22px;
+  }
+
+  .booking-heading {
+    display: block;
+  }
+
+  .booking-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .destinations, .fleet, .features {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title h2 {
+    font-size: 30px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="#home" class="logo">
+      UTTARAKHAND<span>CABS</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="taxi.html">Home</a>
+      <a href="#resorts">Resorts</a>
+      <a href="#hotels">Hotels</a>
+      <a href="#rafting">Rafting</a>
+      <a href="#booking" class="btn">Book a Taxi →</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <span class="tag">YOUR JOURNEY, OUR PRIORITY</span>
+
+      <h1>Explore Uttarakhand.<br><span>Travel Without Limits.</span></h1>
+
+      <p>
+        Discover the beauty of the mountains with comfortable,
+        reliable and affordable taxi services.
+        Your journey begins with us.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#booking" class="btn">Book Your Ride →</a>
+        <a href="#destinations" class="btn-white">Explore Destinations</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING -->
+
+<div class="container booking-section" id="booking">
+  <div class="booking-card">
+
+    <div class="booking-heading">
+      <div>
+        <h2>Book Your Taxi</h2>
+        <p>Plan your next mountain journey in just a few steps.</p>
+      </div>
+    </div>
+
+    <form id="bookingForm">
+      <div class="booking-grid">
+
+        <div class="field">
+          <label>Pickup Location</label>
+          <input id="pickup" placeholder="e.g. Rishikesh" required>
+        </div>
+
+        <div class="field">
+          <label>Destination</label>
+          <input id="destination" placeholder="e.g. Kedarnath" required>
+        </div>
+
+        <div class="field">
+          <label>Journey Date</label>
+          <input id="date" type="date" required>
+        </div>
+
+        <div class="field">
+          <label>Pickup Time</label>
+          <input id="time" type="time" required>
+        </div>
+
+        <div class="field">
+          <label>Trip Type</label>
+          <select id="trip">
+            <option>One Way</option>
+            <option>Round Trip</option>
+            <option>Local Sightseeing</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Vehicle</label>
+          <select id="vehicle">
+            <option>Swift Dzire</option>
+            <option>Maruti Ertiga</option>
+            <option>Innova Crysta</option>
+            <option>Tempo Traveller</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Passengers</label>
+          <select id="passengers">
+            <option>1 Passenger</option>
+            <option>2 Passengers</option>
+            <option>3 Passengers</option>
+            <option>4 Passengers</option>
+            <option>5 Passengers</option>
+            <option>6+ Passengers</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Your Name</label>
+          <input id="name" placeholder="Enter your name" required>
+        </div>
+
+      </div>
+
+      <div class="booking-bottom">
+        <p>✓ Comfortable rides &nbsp; ✓ Trusted drivers &nbsp; ✓ Easy booking</p>
+        <button type="submit" class="btn">Request Booking →</button>
+      </div>
+    </form>
+
+  </div>
+</div>
+
+<!-- DESTINATIONS -->
+
+<section id="destinations">
+  <div class="container">
+
+    <div class="section-title">
+      <small>EXPLORE THE HIMALAYAS</small>
+      <h2>Popular Destinations</h2>
+      <p>Travel to the most beautiful places in Uttarakhand with ease.</p>
+    </div>
+
+    <div class="destinations">
+
+      <div class="destination">
+        <img src="https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=800&q=80">
+        <div class="destination-info">
+          <h3>Rishikesh</h3>
+          <p>Spiritual retreats, river rafting and beautiful Himalayan views.</p>
+          <a href="#booking">Book a Ride →</a>
+        </div>
+      </div>
+
+      <div class="destination">
+        <img src="https://images.unsplash.com/photo-1590050752117-23a9d9d3c6d9?auto=format&fit=crop&w=800&q=80">
+        <div class="destination-info">
+          <h3>Mussoorie</h3>
+          <p>Experience the Queen of Hills with scenic mountain roads.</p>
+          <a href="#booking">Book a Ride →</a>
+        </div>
+      </div>
+
+      <div class="destination">
+        <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80">
+        <div class="destination-info">
+          <h3>Kedarnath</h3>
+          <p>Plan your pilgrimage with comfortable travel to the route's starting points.</p>
+          <a href="#booking">Book a Ride →</a>
+        </div>
+      </div>
+
+      <div class="destination">
+        <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80">
+        <div class="destination-info">
+          <h3>Nainital</h3>
+          <p>Enjoy lakes, peaceful hills and memorable family vacations.</p>
+          <a href="#booking">Book a Ride →</a>
+        </div>
+      </div>
+
+      <div class="destination">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80">
+        <div class="destination-info">
+          <h3>Chopta</h3>
+          <p>Escape into nature and discover breathtaking mountain landscapes.</p>
+          <a href="#booking">Book a Ride →</a>
+        </div>
+      </div>
+
+      <div class="destination">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80">
+        <div class="destination-info">
+          <h3>Char Dham Yatra</h3>
+          <p>Comfortable transportation for your sacred Himalayan pilgrimage.</p>
+          <a href="#booking">Book a Ride →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FLEET -->
+
+<section class="fleet-section" id="fleet">
+  <div class="container">
+
+    <div class="section-title">
+      <small>TRAVEL IN COMFORT</small>
+      <h2>Choose Your Ride</h2>
+      <p>Vehicles for solo travellers, families and large groups.</p>
+    </div>
+
+    <div class="fleet">
+
+      <div class="car">
+        <img src="https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=800&q=80">
+        <h3>Economy Sedan</h3>
+        <p>Ideal for couples and small families.</p>
+      </div>
+
+      <div class="car">
+        <img src="https://images.unsplash.com/photo-1617469767053-d3b523a0b982?auto=format&fit=crop&w=800&q=80">
+        <h3>Premium SUV</h3>
+        <p>Extra comfort for long mountain journeys.</p>
+      </div>
+
+      <div class="car">
+        <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=800&q=80">
+        <h3>Group Travel</h3>
+        <p>Spacious transportation for group tours.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+
+<section id="about">
+  <div class="container">
+
+    <div class="section-title">
+      <small>WHY TRAVEL WITH US</small>
+      <h2>More Than Just A Ride</h2>
+      <p>We make every journey comfortable, convenient and memorable.</p>
+    </div>
+
+    <div class="features">
+
+      <div class="feature">
+        <div class="feature-icon">✓</div>
+        <h3>Trusted Drivers</h3>
+        <p>Experienced drivers familiar with Uttarakhand's routes and mountain roads.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">₹</div>
+        <h3>Transparent Pricing</h3>
+        <p>Clear fare estimates and no unexpected booking surprises.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">24</div>
+        <h3>Easy Booking</h3>
+        <p>Simple booking requests and responsive travel assistance.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+
+<div class="cta">
+  <h2>Your Mountains Are Calling.</h2>
+  <p>From airport transfers to Himalayan adventures,<br>
+  let us take you there.</p>
+  <a href="#booking" class="btn-white">Book Your Journey →</a>
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+        <h3>UTTARAKHAND<span style="color:#1769ff">CABS.</span></h3>
+        <p>Your trusted travel partner for exploring the beauty of Uttarakhand.</p>
+      </div>
+
+      <div>
+        <h3>Quick Links</h3>
+        <a href="#home">Home</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#fleet">Our Fleet</a>
+        <a href="#booking">Book a Taxi</a>
+      </div>
+
+      <div>
+        <h3>Contact Us</h3>
+        <p>Uttarakhand, India</p>
+        <p>Phone: +91 9084112051</p>
+        <p>Email: info@yourwebsite.com</p>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © 2026 Uttarakhand Cabs. All rights reserved.
+    </div>
+
+  </div>
+</footer>
+
+<script>
+document.getElementById("date").min =
+  new Date().toISOString().split("T")[0];
+
+document.getElementById("bookingForm").addEventListener("submit",
+function(e) {
+  e.preventDefault();
+
+  const booking = {
+    name: document.getElementById("name").value,
+    pickup: document.getElementById("pickup").value,
+    destination: document.getElementById("destination").value,
+    date: document.getElementById("date").value,
+    time: document.getElementById("time").value,
+    trip: document.getElementById("trip").value,
+    vehicle: document.getElementById("vehicle").value,
+    passengers: document.getElementById("passengers").value
+  };
+
+  const message =
+    "Hello, I want to book a taxi.%0A%0A" +
+    "Name: " + encodeURIComponent(booking.name) + "%0A" +
+    "Pickup: " + encodeURIComponent(booking.pickup) + "%0A" +
+    "Destination: " + encodeURIComponent(booking.destination) + "%0A" +
+    "Date: " + encodeURIComponent(booking.date) + "%0A" +
+    "Time: " + encodeURIComponent(booking.time) + "%0A" +
+    "Trip: " + encodeURIComponent(booking.trip) + "%0A" +
+    "Vehicle: " + encodeURIComponent(booking.vehicle) + "%0A" +
+    "Passengers: " + encodeURIComponent(booking.passengers);
+
+  // Replace with your actual WhatsApp business number
+  const phone = "919084112051";
+
+  if (phone.includes("X")) {
+    alert("Booking form is working! Add your WhatsApp business number in the code to receive booking requests.");
+    return;
+  }
+
+  window.open(
+    "https://wa.me/" + phone + "?text=" + message,
+    "_blank"
+  );
+});
+</script>
+
+</body>
+</html>
